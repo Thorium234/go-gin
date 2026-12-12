@@ -7,20 +7,14 @@ import (
 )
 
 func main() {
-
-	// Create a default Gin router
-
 	router := gin.Default()
 
-	// Define a route for the root path
-
-	router.GET("/", func(c *gin.Context) {
-
+	// Route with parameter
+	router.GET("/user/:name", func(c *gin.Context) {
+		name := c.Param("name")
 		c.JSON(http.StatusOK, gin.H{
-
-			"message": "Hello, Gin World!",
+			"message": "Hello, " + name + "!",
 		})
-
 	})
 
 	// Run the server on port 8080
